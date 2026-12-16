@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const benefits = [
   { icon: MapPinned, title: "Xəritədə görün", text: "Salonunuz yaxınlıqda axtarış edən müştərilərə göstərilir." },
   { icon: CalendarCheck, title: "24/7 rezervasiya", text: "Müştərilər gecə-gündüz boş vaxtlarınıza yazıla bilir." },
-  { icon: Sparkles, title: "Pulsuz başlanğıc", text: "Start tarifi ilə heç bir ödəniş etmədən başlayın." },
+  { icon: Sparkles, title: "Ustalarınız üçün tətbiq", text: "Hər usta öz təqvimini və müştərilərini E-Bron tətbiqindən idarə edir." },
   { icon: ShieldCheck, title: "Yoxlanılmış profil", text: "Təsdiqlənmiş nişan müştərilərin etibarını artırır." },
 ];
 

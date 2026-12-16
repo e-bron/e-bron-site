@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "Ödəniş necə aparılır?",
-    a: "Müştəri xidmət haqqını salonda nağd və ya kartla ödəyə bilər. Pro və Biznes tariflərində salonlar onlayn depozit də tələb edə bilər.",
+    a: "Müştəri xidmət haqqını salonda nağd və ya kartla ödəyə bilər. Usta Pro tarifində ustalar onlayn depozit də tələb edə bilər.",
   },
 ];
 

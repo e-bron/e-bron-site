@@ -8,43 +8,36 @@ import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+// Prices are per specialist (usta) per month.
 const plans = [
   {
-    name: "Start",
-    desc: "Fərdi işləyən ustalar üçün",
-    monthly: 0,
-    yearly: 0,
-    cta: "Pulsuz başla",
-    features: ["1 usta", "Xəritədə profil", "Onlayn rezervasiya 24/7", "Ayda 50 SMS xatırlatma", "Əsas statistika"],
-  },
-  {
-    name: "Pro",
-    desc: "Böyüyən salonlar üçün",
-    monthly: 39,
-    yearly: 31,
-    cta: "Pro ilə başla",
-    featured: true,
+    name: "Usta",
+    desc: "Öz təqvimini onlayn idarə etmək istəyən ustalar üçün",
+    monthly: 19,
+    yearly: 15,
+    cta: "Tətbiqi yüklə",
     features: [
-      "5 ustaya qədər",
-      "Limitsiz SMS və WhatsApp xatırlatma",
-      "Müştəri bazası (CRM)",
-      "Depozit və onlayn ödəniş",
-      "Ətraflı analitika",
-      "Prioritet dəstək",
+      "Şəxsi onlayn təqvim",
+      "Müştərilər 24/7 sənə yazıla bilir",
+      "Salon səhifəsində usta profili",
+      "Ayda 100 SMS və push xatırlatma",
+      "Müştəri siyahısı",
     ],
   },
   {
-    name: "Biznes",
-    desc: "Şəbəkələr və çoxfilial mərkəzlər",
-    monthly: 89,
-    yearly: 71,
-    cta: "Əlaqə saxla",
+    name: "Usta Pro",
+    desc: "Müştəri bazasını böyütmək istəyən ustalar üçün",
+    monthly: 29,
+    yearly: 23,
+    cta: "Tətbiqi yüklə",
+    featured: true,
     features: [
-      "Limitsiz usta və filial",
-      "Mərkəzləşdirilmiş idarəetmə",
-      "İşçi faizləri və maaş hesabatı",
-      "API və inteqrasiyalar",
-      "Şəxsi menecer",
+      "Usta tarifindəki hər şey",
+      "Limitsiz SMS və WhatsApp xatırlatma",
+      "Müştəri qeydləri və tarixçəsi (CRM)",
+      "Onlayn depozit",
+      "Gəlir və iş statistikası",
+      "Axtarışda önə çıxma",
     ],
   },
 ];
@@ -58,7 +51,7 @@ export function Pricing() {
         <SectionHeading
           eyebrow="Tariflər"
           title="Sadə və şəffaf qiymətlər"
-          description="Müştərilər üçün E-Bron həmişə pulsuzdur. Bizneslər pulsuz başlayır, böyüdükcə tarifi seçir."
+          description="Ustalar üçün sadə aylıq abunə. Müştərilər üçün E-Bron həmişə pulsuzdur."
         />
 
         <Reveal className="mt-10 flex justify-center">
@@ -94,7 +87,7 @@ export function Pricing() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
           {plans.map((p, i) => {
             const price = yearly ? p.yearly : p.monthly;
             return (
@@ -129,15 +122,15 @@ export function Pricing() {
                       </motion.span>
                     </AnimatePresence>
                     <span className={cn("pb-1.5 text-sm", p.featured ? "text-white/60 dark:text-muted" : "text-muted")}>
-                      ₼ / ay
+                      ₼ / ay · 1 usta
                     </span>
                   </div>
                   <p className={cn("mt-1 h-5 text-xs", p.featured ? "text-white/50 dark:text-muted" : "text-muted")}>
-                    {price > 0 && yearly ? `İllik ödənişlə: ${price * 12} ₼` : price === 0 ? "Həmişəlik pulsuz" : "Aylıq ödəniş"}
+                    {yearly ? `İllik ödənişlə: ${price * 12} ₼` : "Aylıq ödəniş"}
                   </p>
 
                   <ButtonLink
-                    href="/qeydiyyat"
+                    href="/#tetbiq"
                     variant={p.featured ? "accent" : "secondary"}
                     className="mt-8 w-full"
                   >
@@ -160,7 +153,7 @@ export function Pricing() {
             );
           })}
         </div>
-        <p className="mt-8 text-center text-sm text-muted">Bütün qiymətlərə ƏDV daxildir. İstənilən vaxt tarifi dəyişə və ya ləğv edə bilərsiniz.</p>
+        <p className="mt-8 text-center text-sm text-muted">Qiymətlər bir usta üçündür, ƏDV daxildir. Abunəni istənilən vaxt dəyişə və ya ləğv edə bilərsən.</p>
       </div>
     </section>
   );
