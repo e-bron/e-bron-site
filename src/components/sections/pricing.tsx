@@ -8,36 +8,47 @@ import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// Prices are per specialist (usta) per month.
-const plans = [
+// Prices are per specialist (usta) per month. Usta = take bookings online;
+// Usta Pro = tools that win back lost money (no-shows, empty slots, lapsed clients).
+type Feature = { title: string; hint?: string };
+
+const plans: {
+  name: string;
+  desc: string;
+  monthly: number;
+  yearly: number;
+  cta: string;
+  featured?: boolean;
+  features: Feature[];
+}[] = [
   {
     name: "Usta",
-    desc: "Öz təqvimini onlayn idarə etmək istəyən ustalar üçün",
+    desc: "Onlayn rezervasiya qəbul etməyə başlamaq üçün",
     monthly: 19,
     yearly: 15,
     cta: "Tətbiqi yüklə",
     features: [
-      "Şəxsi onlayn təqvim",
-      "Müştərilər 24/7 sənə yazıla bilir",
-      "Salon səhifəsində usta profili",
-      "Ayda 100 SMS və push xatırlatma",
-      "Müştəri siyahısı",
+      { title: "Limitsiz onlayn rezervasiya", hint: "Müştərilər boş saatlarına özləri yazılır" },
+      { title: "Şəxsi təqvim və iş saatları" },
+      { title: "Xəritədə və salon səhifəsində profil", hint: "İş şəkillərin, xidmətlərin və qiymətlərinlə" },
+      { title: "Push bildiriş ilə xatırlatma" },
+      { title: "Müştəri siyahısı" },
     ],
   },
   {
     name: "Usta Pro",
-    desc: "Müştəri bazasını böyütmək istəyən ustalar üçün",
+    desc: "Boş qalan saatları və gəlməyən müştəriləri azaltmaq üçün",
     monthly: 29,
     yearly: 23,
     cta: "Tətbiqi yüklə",
     featured: true,
     features: [
-      "Usta tarifindəki hər şey",
-      "Limitsiz SMS və WhatsApp xatırlatma",
-      "Müştəri qeydləri və tarixçəsi (CRM)",
-      "Onlayn depozit",
-      "Gəlir və iş statistikası",
-      "Axtarışda önə çıxma",
+      { title: "Usta tarifindəki hər şey" },
+      { title: "Depozit ilə rezervasiya", hint: "Müştəri gəlməsə, depozit sənə qalır" },
+      { title: "Gözləmə siyahısı", hint: "Ləğv olunan saat avtomatik növbəti müştəriyə təklif olunur" },
+      { title: "Müştərini geri qaytarma", hint: "Vaxtı çatan müştəriyə “yenidən yazıl” xatırlatması gedir" },
+      { title: "SMS və WhatsApp xatırlatma", hint: "Tətbiqi olmayan müştərilər də unutmur" },
+      { title: "Axtarışda və xəritədə önə çıxma" },
     ],
   },
 ];
@@ -139,12 +150,19 @@ export function Pricing() {
 
                   <ul className="mt-8 flex flex-col gap-3.5">
                     {p.features.map((f) => (
-                      <li key={f} className="flex items-start gap-3 text-sm">
+                      <li key={f.title} className="flex items-start gap-3 text-sm">
                         <Check
                           className={cn("mt-0.5 size-4 shrink-0", p.featured ? "text-brand-300" : "text-brand-600 dark:text-brand-400")}
                           strokeWidth={2.5}
                         />
-                        <span className={p.featured ? "text-white/85 dark:text-fg" : "text-fg"}>{f}</span>
+                        <span>
+                          <span className={cn("block", p.featured ? "text-white/90 dark:text-fg" : "text-fg")}>{f.title}</span>
+                          {f.hint && (
+                            <span className={cn("mt-0.5 block text-xs leading-snug", p.featured ? "text-white/55 dark:text-muted" : "text-muted")}>
+                              {f.hint}
+                            </span>
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>
