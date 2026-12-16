@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>E-Bron store screenshots</title>
+<!--
+  Store screenshots for the E-Bron app, rebuilt from the Flutter source
+  (barber-booking-app/lib): light theme colours from widgets/app_theme.dart,
+  Nunito, Material rounded icons, sizes and strings from the screen files and
+  lib/l10n/app_az.arb. Salon names, addresses and services come from
+  tool/demo_seed/seed_demo.py.
+
+  Open with ?shot=1..5&p=ios|android, or ?shot=feature. scripts/render.py
+  screenshots every combination at the exact store sizes.
+-->
+<style>
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito.ttf") format("truetype"); font-weight: 200 1000; }
+@font-face { font-family: "MS"; src: url("fonts/MaterialSymbolsRounded.woff2") format("woff2"); }
+
+:root {
+  /* AppColors.light */
+  --bg: #F2F5FA; --surface: #FFFFFF; --surfaceHi: #E8EDF6; --outline: #BCC8DA; --outlineVariant: #D8E1EE;
+  --primary: #6C4FE8; --primaryDark: #4A2FBB; --secondary: #00A880; --tertiary: #E8870A;
+  --t1: #0F172A; --t2: #475569; --tMuted: #64748B; --tHint: #94A3B8; --tFaint: #CBD5E1;
+  --pending: #D97706; --success: #16A34A; --warning: #D97706; --urgent: #DC2626; --completed: #2563EB;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; }
+body { font-family: "Nunito", sans-serif; color: var(--t1); -webkit-font-smoothing: antialiased; }
+
+.ms { font-family: "MS"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; display: inline-block; white-space: nowrap; direction: ltr;
+  font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; vertical-align: middle; flex: none; }
+
+/* ── Store canvas ─────────────────────────────────────── */
+.canvas { position: relative; overflow: hidden;
+  background: linear-gradient(170deg, #7A5FF0 0%, #6C4FE8 38%, #4A2FBB 100%); color: #fff; }
+.cap { position: absolute; left: 0; right: 0; text-align: center; padding: 0 28px; }
+.cap h1 { font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; }
+.cap p { margin-top: 10px; font-weight: 600; color: rgba(255,255,255,.78); line-height: 1.35; }
+.phone-wrap { position: absolute; left: 50%; transform-origin: top center; }
+.phone { width: 417px; height: 876px; padding: 12px; border-radius: 62px; background: #111114;
+  box-shadow: 0 0 0 1.5px #2b2b33, 0 30px 60px rgba(20, 8, 70, .45); }
+.screen { position: relative; width: 393px; height: 852px; border-radius: 50px; overflow: hidden; background: var(--bg); color: var(--t1); font-size: 14px; }
+
+/* ── Phone chrome ─────────────────────────────────────── */
+.status { position: absolute; left: 0; right: 0; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; }
+.status.ios { height: 54px; padding: 4px 34px 0 44px; font: 600 16px "Segoe UI", sans-serif; }
+.status.android { height: 36px; padding: 2px 22px 0 24px; font: 500 13px "Segoe UI", sans-serif; }
+.island { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; }
+.punch { position: absolute; left: 50%; top: 10px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #000; }
+.homebar { position: absolute; left: 50%; bottom: 8px; width: 136px; height: 5px; margin-left: -68px; border-radius: 3px; background: #0F172A; z-index: 60; }
+.homebar.android { width: 108px; height: 4px; margin-left: -54px; opacity: .45; }
+
+/* ── Flutter widgets ──────────────────────────────────── */
+.appbar { position: absolute; left: 0; right: 0; height: 56px; display: flex; align-items: center; padding: 0 16px; background: var(--bg); z-index: 5; }
+.body { position: absolute; left: 0; right: 0; overflow: hidden; }
+.row { display: flex; align-items: center; }
+.sec-h { display: flex; align-items: center; padding: 0 16px 14px; }
+.sec-h .ib { width: 30px; height: 30px; border-radius: 8px; background: rgba(108,79,232,.15); display: flex; align-items: center; justify-content: center; margin-right: 10px; }
+.sec-h .t { font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+.av { border-radius: 50%; background: #EAE6FC; border: 1px solid var(--outlineVariant); display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 900; overflow: hidden; flex: none; }
+.cover { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.pill-dark { display: inline-flex; align-items: center; background: rgba(0,0,0,.55); border-radius: 20px; padding: 4px 8px; color: #fff; }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; }
+
+.nav { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: .5px solid var(--outlineVariant);
+  box-shadow: 0 -4px 16px rgba(0,0,0,.25); z-index: 20; }
+.nav .items { height: 64px; display: flex; }
+.nav .it { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.nav .ic { position: relative; width: 44px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+.nav .lb { margin-top: 3px; font-size: 10px; }
+.m3nav { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); z-index: 20; }
+.m3nav .items { height: 80px; display: flex; }
+.m3nav .it { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.m3nav .ic { position: relative; width: 64px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.m3nav .lb { margin-top: 4px; font-size: 11px; letter-spacing: -0.2px; }
+
+.card { background: var(--surface); border: 1px solid var(--outlineVariant); }
+.btn { height: 52px; border-radius: 16px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const SHOT = q.get("shot") || "1";
+const P = q.get("p") || "ios";
+const IOS = P === "ios";
+
+const C = { primary: "#6C4FE8", primaryDark: "#4A2FBB", success: "#16A34A", warning: "#D97706", error: "#DC2626",
+  t1: "#0F172A", t2: "#475569", muted: "#64748B", hint: "#94A3B8", faint: "#CBD5E1", secondary: "#00A880",
+  tertiary: "#E8870A", pending: "#D97706", urgent: "#DC2626", completed: "#2563EB", outline: "#BCC8DA", ov: "#D8E1EE", surfaceHi: "#E8EDF6" };
+
+// Material rounded icon; fill 1 = Icons.*_rounded, fill 0 = Icons.*_outlined
+const ic = (name, size, color, fill = 1, extra = "") =>
+  `<span class="ms" style="font-size:${size}px;color:${color};font-variation-settings:'FILL' ${fill},'wght' 400,'GRAD' 0,'opsz' ${Math.min(48, Math.max(20, size))};${extra}">${name}</span>`;
+const av = (name, size) => `<div class="av" style="width:${size}px;height:${size}px;font-size:${size * 0.42}px">${name[0].toUpperCase()}</div>`;
+
+const STATUS_TOP = IOS ? 59 : 36;      // safe area top
+const SAFE_BOTTOM = IOS ? 34 : 20;     // home indicator / gesture bar
+
+function statusBar(light) {
+  const col = light ? "#fff" : C.t1;
+  if (IOS) {
+    return `<div class="status ios" style="color:${col}"><span>9:41</span><div class="island"></div>
+      <span class="row" style="gap:6px">
+        <svg width="18" height="12" viewBox="0 0 18 12"><g fill="${col}"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path fill="${col}" d="M8 2.4c2.2 0 4.2.9 5.7 2.3l1.1-1.1A9.6 9.6 0 0 0 8 .8 9.6 9.6 0 0 0 1.2 3.6l1.1 1.1A8 8 0 0 1 8 2.4Zm0 3.2c1.3 0 2.5.5 3.4 1.4l1.1-1.1A6.4 6.4 0 0 0 8 4a6.4 6.4 0 0 0-4.5 1.9L4.6 7A4.8 4.8 0 0 1 8 5.6Zm0 3.2c.4 0 .8.2 1.1.5L8 10.4 6.9 9.3c.3-.3.7-.5 1.1-.5Z"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="${col}" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="${col}"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="${col}" opacity=".45"/></svg>
+      </span></div>`;
+  }
+  return `<div class="status android" style="color:${col}"><span>9:41</span><div class="punch"></div>
+    <span class="row" style="gap:3px">${ic("wifi", 16, col)}${ic("signal_cellular_alt", 16, col)}${ic("battery_full", 16, col, 1, "transform:rotate(90deg)")}</span></div>`;
+}
+const homeBar = () => `<div class="homebar ${IOS ? "" : "android"}"></div>`;
+
+// Customer bottom bar (CustomerHomeScreen._buildNavBar)
+function customerNav(active) {
+  const items = [["home", "Əsas"], ["explore", "Kəşf et"], ["chat_bubble", "Mesajlar"], ["calendar_month", "Rezervlər"], ["person", "Profil"]];
+  return `<div class="nav" style="padding-bottom:${SAFE_BOTTOM}px"><div class="items">${items.map(([icn, lb], i) => {
+    const on = i === active;
+    return `<div class="it"><div class="ic" style="background:${on ? "rgba(108,79,232,.16)" : "transparent"}">${ic(icn, 22, on ? C.primary : C.muted, on ? 1 : 0)}</div>
+      <div class="lb" style="color:${on ? C.primary : C.muted};font-weight:${on ? 700 : 500}">${lb}</div></div>`;
+  }).join("")}</div></div>`;
+}
+
+function greetingBar(name, right) {
+  return `<div class="appbar" style="top:${STATUS_TOP}px">
+    <div style="font-size:20px;color:${C.t1};white-space:nowrap"><span style="font-weight:400">Sabahınız xeyir</span><span style="font-weight:900;letter-spacing:-0.4px">, ${name}!</span></div>
+    <div style="flex:1"></div>${right}</div>`;
+}
+
+const SHOPS = {
+  xezer: { name: "Xəzər Barber Studio", addr: "Bakı, Neftçilər pr. 153, Səbail", img: "img/men1.jpg" },
+  old: { name: "Old School Barbers", addr: "Bakı, Şərifzadə küç. 164, Yasamal", img: "img/men5.jpg" },
+  urban: { name: "Urban Style Baku", addr: "Bakı, Cavadxan küç. 21, Yasamal", img: "img/u7.jpg" },
+};
+
+function ratingBadge(r) {
+  return `<div class="row" style="padding:5px 9px;background:rgba(0,0,0,.65);border-radius:11px;border:1px solid rgba(108,79,232,.45)">
+    ${ic("star", 13, C.warning)}<span style="margin-left:4px;font-weight:800;font-size:12px;color:#fff">${r}</span></div>`;
+}
+
+/* ── 1. Home (ShopListScreen) ─────────────────────────── */
+function screenHome() {
+  const top = STATUS_TOP + 56, bottom = 64 + SAFE_BOTTOM;
+  const stories = ["Elvin", "Orxan", "Tural", "Nicat", "Murad", "Kamran"].map(n => `
+    <div style="width:64px;flex:none;display:flex;flex-direction:column;align-items:center">
+      <div style="width:62px;height:62px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,${C.primary},${C.primaryDark})">
+        <div style="width:100%;height:100%;border-radius:50%;background:var(--bg);padding:2px">${av(n, 53)}</div></div>
+      <div style="margin-top:6px;font-size:11px;font-weight:600">${n}</div></div>`).join("");
+
+  const featured = (s, rating, first, left) => `
+    <div style="position:absolute;left:${left}px;top:0;width:349px;height:220px;border-radius:24px;overflow:hidden">
+      <div class="cover" style="background-image:url(${s.img})"></div>
+      <div class="cover" style="background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.92) 100%)"></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,rgba(108,79,232,0),rgba(108,79,232,.8),rgba(108,79,232,0))"></div>
+      ${first ? `<div class="row" style="position:absolute;left:14px;top:14px;padding:5px 10px;border-radius:10px;background:rgba(108,79,232,.9);color:#fff">${ic("workspace_premium", 12, "#fff")}<span style="margin-left:4px;font-weight:800;font-size:11px">Seçilmiş</span></div>` : ""}
+      <div style="position:absolute;top:12px;right:12px">${ratingBadge(rating)}</div>
+      <div style="position:absolute;top:46px;right:12px" class="pill-dark"><span class="dot" style="background:${C.success}"></span><span style="margin-left:5px;font-weight:700;font-size:10px">Açıq</span></div>
+      <div style="position:absolute;left:16px;right:16px;bottom:16px;color:#fff">
+        <div style="font-weight:900;font-size:20px;letter-spacing:-0.5px">${s.name}</div>
+        <div class="row" style="margin-top:5px;color:rgba(255,255,255,.6);font-size:11px">${ic("location_on", 11, "rgba(255,255,255,.6)")}<span style="margin-left:3px">${s.addr}</span></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:14px"><div class="row" style="padding:9px 18px;border-radius:22px;background:${C.primary};box-shadow:0 3px 12px rgba(108,79,232,.45);font-weight:800;font-size:13px">Rezervasiya et<span style="width:5px"></span>${ic("arrow_forward", 14, "#fff")}</div></div>
+      </div></div>`;
+
+  const dots = [0, 1, 2, 3, 4].map(i => `<span style="display:inline-block;margin:0 3px;height:6px;width:${i === 0 ? 18 : 6}px;border-radius:3px;background:${i === 0 ? C.primary : "rgba(108,79,232,.25)"}"></span>`).join("");
+
+  const s = SHOPS.old;
+  const shopCard = `
+    <div style="position:relative;margin:0 16px;height:176px;border-radius:24px;overflow:hidden">
+      <div class="cover" style="background-image:url(${s.img})"></div>
+      <div class="cover" style="background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.9) 100%)"></div>
+      <div style="position:absolute;top:12px;left:12px">${ratingBadge("4.8")}</div>
+      <div style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center">${ic("favorite", 16, C.primary)}</div>
+      <div style="position:absolute;left:14px;right:14px;bottom:13px;color:#fff">
+        <div style="font-weight:900;font-size:18px;letter-spacing:-0.4px">${s.name}</div>
+        <div class="row" style="margin-top:4px;color:rgba(255,255,255,.6);font-size:11.5px">${ic("location_on", 11, "rgba(255,255,255,.6)")}<span style="margin-left:3px">${s.addr}</span></div>
+        <div class="row" style="margin-top:9px;gap:7px">
+          <span class="pill-dark" style="font-size:10.5px;font-weight:700"><span class="dot" style="background:${C.success};box-shadow:0 0 5px rgba(22,163,74,.6)"></span><span style="margin-left:5px">Açıq</span></span>
+          <span class="pill-dark" style="font-size:10.5px;font-weight:600">${ic("near_me", 11, "rgba(255,255,255,.7)")}<span style="margin-left:4px">1.8 km</span></span>
+          <span class="pill-dark" style="font-size:10.5px;font-weight:600">Kişi</span>
+          <span style="flex:1"></span>
+          <span style="width:30px;height:30px;border-radius:50%;background:${C.primary};display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(108,79,232,.45)">${ic("arrow_forward", 16, "#fff")}</span>
+        </div></div></div>`;
+
+  const openNow = `<div class="row" style="padding:0 8px"><span class="dot" style="width:7px;height:7px;background:${C.success};box-shadow:0 0 6px rgba(22,163,74,.6)"></span><span style="margin-left:7px;color:${C.success};font-weight:800;font-size:13px;letter-spacing:-0.1px">12 salon açıqdır</span></div><div style="width:8px"></div>`;
+
+  return statusBar(false) + greetingBar("Rəşad", openNow) + `
+  <div class="body" style="top:${top}px;bottom:${bottom}px;padding-top:14px">
+    <div style="margin:0 16px;height:56px;border-radius:16px;background:var(--surfaceHi);border:1px solid var(--outline);display:flex;align-items:center">
+      <div style="width:48px;display:flex;justify-content:center">${ic("search", 24, C.hint)}</div><span style="font-size:16px;color:${C.hint}">Salon axtar…</span></div>
+    <div style="height:42px"></div>
+    <div class="sec-h"><div class="ib">${ic("content_cut", 16, C.primary)}</div><div class="t">Ən Yaxşı Ustalar</div></div>
+    <div style="height:96px;display:flex;gap:14px;padding:0 16px;overflow:hidden">${stories}</div>
+    <div style="height:28px"></div>
+    <div class="sec-h"><div class="ib">${ic("workspace_premium", 16, C.primary)}</div><div class="t">Seçilmiş</div></div>
+    <div style="position:relative;height:220px">${featured(SHOPS.xezer, "4.9", true, 21.7)}${featured(SHOPS.urban, "4.7", false, 383.3)}</div>
+    <div style="margin-top:10px;text-align:center;line-height:6px">${dots}</div>
+    <div style="height:28px"></div>
+    <div class="sec-h"><div class="ib">${ic("storefront", 16, C.primary)}</div><div class="t">Bütün Salonlar</div><div style="flex:1"></div>
+      <div class="row" style="padding:6px 10px;border-radius:20px;background:var(--surfaceHi);border:1px solid var(--outlineVariant)">${ic("favorite", 12, C.primary)}<span style="margin-left:4px;font-size:11px;font-weight:800;color:${C.t2}">3</span></div>
+      <div style="width:10px"></div><span style="font-weight:600;font-size:13px;color:rgba(108,79,232,.85)">Hamısına bax (14)</span></div>
+    ${shopCard}
+  </div>` + customerNav(0) + homeBar();
+}
+
+/* ── 2. Explore map (ExploreScreen) ───────────────────── */
+function worldPx(lat, lng, z) {
+  const n = 256 * 2 ** z, s = Math.sin(lat * Math.PI / 180);
+  return [(lng + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n];
+}
+function screenExplore() {
+  const top = STATUS_TOP + 56, bottom = 64 + SAFE_BOTTOM;
+  const H = 852 - top - bottom, W = 393, Z = 14, K = 0.78;   // K: tile scale on screen
+  const CENTER = [40.3870, 49.8460];
+  const [cx, cy] = worldPx(...CENTER, Z);
+  const x0 = (Math.floor(cx / 256) - 2) * 256, y0 = (Math.floor(cy / 256) - 3) * 256;
+  const focus = worldPx(40.3815, 49.8420, Z);                  // keep the busy centre in view
+  const sx = (x) => (x - focus[0]) * K + W / 2, sy = (y) => (y - focus[1]) * K + H / 2 + 10;
+  // [lat, lng, specialists] from seed_demo.py SHOPS
+  const shops = [[40.3729, 49.8415, 2], [40.3795, 49.8490, 3], [40.4030, 49.8700, 2], [40.3850, 49.8130, 1], [40.3718, 49.8440, 1],
+    [40.3755, 49.8600, 3], [40.4005, 49.8520, 2], [40.3750, 49.8150, 2], [40.3820, 49.8350, 3], [40.3920, 49.8020, 1],
+    [40.3770, 49.8380, 2], [40.3785, 49.8300, 1], [40.3735, 49.8470, 2], [40.4060, 49.8610, 1], [40.3712, 49.8385, 2],
+    [40.4040, 49.8080, 3], [40.3762, 49.8615, 1], [40.3890, 49.8200, 2], [40.4070, 49.8660, 1], [40.4110, 49.8560, 2]];
+  const singles = ["S", "N", "F", "A", "K", "L", "R", "G"];
+  let pins = "", k = 0;
+  shops.forEach(([la, ln, n]) => {
+    const [wx, wy] = worldPx(la, ln, Z), x = sx(wx), y = sy(wy);
+    if (x < -30 || x > W + 30 || y < 60 || y > H + 30) return;
+    pins += `<div style="position:absolute;left:${x - 18}px;top:${y - 18}px;width:36px;height:36px;border-radius:50%;background:${C.primary};border:2px solid #fff;box-shadow:0 2px 8px rgba(108,79,232,.4);display:flex;align-items:center;justify-content:center">${ic("storefront", 17, "#fff")}</div>`;
+    const bx = x + 20, by = y - 22;
+    pins += n > 1
+      ? `<div style="position:absolute;left:${bx - 22}px;top:${by - 22}px;width:44px;height:44px;border-radius:50%;background:${C.primary};border:2.5px solid #fff;box-shadow:0 3px 12px rgba(108,79,232,.45);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px">${n}</div>`
+      : `<div style="position:absolute;left:${bx - 22}px;top:${by - 22}px;width:44px;height:44px;border-radius:50%;border:2.5px solid ${C.primary};box-shadow:0 2px 8px rgba(0,0,0,.3);overflow:hidden;background:#EAE6FC;display:flex;align-items:center;justify-content:center;color:${C.primary};font-weight:900;font-size:18px">${singles[k++ % singles.length]}</div>`;
+  });
+  const legendItem = (circle, label) => `<div class="row"><span style="width:12px;height:12px;border-radius:${circle ? "50%" : "3px"};background:${C.primary};display:flex;align-items:center;justify-content:center">${circle ? "" : ic("storefront", 8, "#fff")}</span><span style="margin-left:7px;color:#fff;font-size:11px;font-weight:600">${label}</span></div>`;
+
+  return statusBar(false) + `<div class="appbar" style="top:${STATUS_TOP}px"><span style="font-weight:900;font-size:20px">Kəşf et</span></div>
+  <div class="body" style="top:${top}px;bottom:${bottom}px;background:#f2efe9">
+    <div style="position:absolute;left:${sx(x0)}px;top:${sy(y0)}px;width:${1280 * K}px;height:${1536 * K}px;background:url(img/map.png) 0 0/100% 100%"></div>
+    ${pins}
+    <div style="position:absolute;top:8px;left:16px;right:16px;height:50px;border-radius:16px;background:#fff;border:1px solid var(--outlineVariant);box-shadow:0 4px 12px rgba(0,0,0,.18);display:flex;align-items:center">
+      <div style="width:48px;display:flex;justify-content:center">${ic("search", 22, C.primary)}</div><span style="font-size:14px;color:${C.hint}">Usta və ya salon axtar...</span></div>
+    <div style="position:absolute;left:16px;bottom:24px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.1)">
+      ${legendItem(true, "Ustalar")}<div style="height:6px"></div>${legendItem(false, "Salonlar")}</div>
+    <div style="position:absolute;right:6px;bottom:4px;font-size:8.5px;color:#555;background:rgba(255,255,255,.75);padding:1px 4px;border-radius:3px">© OpenStreetMap</div>
+  </div>` + customerNav(1) + homeBar();
+}
+
+/* ── 3. Salon page (ShopDetailScreen) ─────────────────── */
+function stars(avg, size) {
+  let h = "";
+  for (let i = 1; i <= 5; i++) h += ic(avg >= i ? "star" : avg >= i - 0.5 ? "star_half" : "star", size, avg >= i - 0.5 ? C.warning : C.faint);
+  return `<span class="row" style="gap:0">${h}</span>`;
+}
+function screenShop() {
+  const s = SHOPS.xezer;
+  const headH = 320;
+  const blurPill = (inner, border) => `<div class="row" style="padding:5px 10px;border-radius:20px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);border:1px solid ${border || "rgba(255,255,255,.22)"};color:#fff">${inner}</div>`;
+  const barber = (name, sel, avg, cnt, isNew) => `
+    <div style="margin:0 16px 12px;padding:16px;border-radius:20px;${sel
+      ? `background:linear-gradient(135deg,rgba(108,79,232,.12),rgba(108,79,232,.04)),#fff;border:1.5px solid ${C.primary};box-shadow:0 6px 16px rgba(108,79,232,.18)`
+      : `background:#fff;border:1px solid var(--outlineVariant);box-shadow:0 2px 6px rgba(0,0,0,.08)`}">
+      <div class="row" style="align-items:flex-start">
+        <div style="padding:2px;border-radius:50%;border:2px solid ${sel ? C.primary : "transparent"}">${av(name, 64)}</div>
+        <div style="margin-left:14px;flex:1;min-width:0;padding-top:4px">
+          <div class="row"><span style="flex:1;font-size:16px;font-weight:800;color:${sel ? C.primary : C.t1}">${name}</span>
+            ${sel ? `<span style="padding:3px 8px;border-radius:20px;background:${C.primary};color:#fff;font-size:10px;font-weight:700">Seçildi</span>` : ""}</div>
+          <div style="margin-top:3px;font-size:12px;color:${C.muted}">Kişi · Kişilərə xidmət edir</div>
+          <div style="margin-top:6px">${isNew
+            ? `<span class="row" style="display:inline-flex;padding:3px 8px;border-radius:20px;background:rgba(217,119,6,.12)">${ic("auto_awesome", 11, C.warning)}<span style="margin-left:4px;font-size:11px;font-weight:800;color:${C.warning}">Yeni</span></span>`
+            : `<span class="row">${stars(avg, 14)}<span style="margin-left:6px;font-size:12px;font-weight:500;color:${C.t2}">${avg} (${cnt} rəy)</span></span>`}</div>
+          ${isNew ? "" : `<div class="row" style="margin-top:4px;padding:4px">${ic(sel ? "keyboard_arrow_up" : "reviews", 15, "rgba(108,79,232,.8)", sel ? 1 : 0)}<span style="margin-left:6px;font-size:13px;font-weight:600;color:rgba(108,79,232,.8)">${sel ? "Rəyləri gizlət" : "Rəylərə bax"}</span></div>`}
+          ${sel ? review("Nicat Quliyev", "12/12/2026", 5, "Çox səliqəli kəsim, vaxtında qəbul etdi. Hər dəfə eyni keyfiyyət.") : ""}
+        </div></div></div>`;
+  function review(name, date, r, text) {
+    return `<div style="margin-top:8px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--outlineVariant)">
+      <div class="row">${av(name, 34)}<div style="margin-left:10px;flex:1"><div style="font-size:13px;font-weight:700">${name}</div><div style="font-size:11px;color:${C.muted}">${date}</div></div>
+        ${stars(r, 13)}</div>
+      <div style="margin-top:8px;font-size:13px;color:${C.t2};line-height:1.4">${text}</div></div>`;
+  }
+  return `
+  <div style="position:absolute;left:0;right:0;top:0;height:${headH}px;clip-path:path('M0 0 H393 V${headH - 48} Q196.5 ${headH + 12} 0 ${headH - 48} Z')">
+    <div class="cover" style="background-image:url(${s.img})"></div>
+    <div class="cover" style="background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.2) 35%,rgba(0,0,0,.72) 75%,rgba(0,0,0,.92) 100%)"></div>
+    <div class="row" style="position:absolute;left:14px;top:${STATUS_TOP + 10}px;padding:10px 16px;border-radius:30px;background:rgba(0,0,0,.4);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);color:#fff">
+      ${ic("arrow_back_ios_new", 14, "#fff")}<span style="margin-left:6px;font-weight:700;font-size:13px">Geri</span></div>
+    <div style="position:absolute;left:16px;right:16px;bottom:36px;color:#fff">
+      <div class="row" style="gap:7px">
+        ${blurPill(`${ic("star", 13, C.warning)}<span style="margin-left:4px;font-weight:800;font-size:12px">4.9</span>`, "rgba(217,119,6,.55)")}
+        ${blurPill(`<span class="dot" style="background:${C.success};box-shadow:0 0 5px rgba(22,163,74,.6)"></span><span style="margin-left:5px;font-weight:700;font-size:11px">Açıq</span>`)}
+        ${blurPill(`${ic("near_me", 11, "rgba(255,255,255,.7)")}<span style="margin-left:4px;font-weight:600;font-size:11px">1.2 km</span>`)}
+      </div>
+      <div style="margin-top:10px;font-size:28px;font-weight:900;letter-spacing:-0.5px;line-height:1.1">${s.name}</div>
+      <div class="row" style="margin-top:8px">${ic("location_on", 13, "rgba(255,255,255,.55)")}<span style="margin-left:4px;font-size:13px;font-weight:500;color:rgba(255,255,255,.65)">${s.addr}</span></div>
+    </div></div>
+  ${statusBar(true)}
+  <div class="body" style="top:${headH}px;bottom:${94 + (IOS ? 0 : 0)}px">
+    <div class="row" style="padding:16px 16px 12px"><span style="width:4px;height:20px;border-radius:2px;background:${C.primary}"></span><span style="margin-left:10px;font-weight:800;font-size:17px;letter-spacing:-0.3px">Usta seçin</span></div>
+    ${barber("Elvin Məmmədov", true, 4.9, 38)}
+    ${barber("Orxan Əliyev", false, 4.8, 27)}
+    ${barber("Tural Hüseynov", false, 0, 0, true)}
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 28px;background:var(--bg)">
+    <div class="btn" style="height:54px">Xidmətlərə bax<span style="width:8px"></span>${ic("arrow_forward", 18, "#fff")}</div></div>` + homeBar();
+}
+
+/* ── 4. Date and time (SelectDateTimeScreen) ──────────── */
+function screenDate() {
+  const top = STATUS_TOP + 56;
+  const wd = ["B.e", "Ç.a", "Çər", "C.a", "Cüm", "Şnb", "Baz"];
+  const cellW = (393 - 32 - 32 - 36) / 7, cellH = cellW * 1.1;
+  const first = 2; // 1 December 2026 is a Tuesday
+  const full = [19, 24], today = 16, sel = 17;
+  let cells = "";
+  for (let i = 0; i < first - 1 + 31; i++) {
+    if (i < first - 1) { cells += `<div style="width:${cellW}px;height:${cellH}px"></div>`; continue; }
+    const d = i - (first - 1) + 1, dow = (i % 7) + 1;
+    const past = d < today, working = dow !== 7;
+    let bg = "transparent", bd = C.ov, num = C.muted, dot = "";
+    if (past) { num = C.faint; bd = "#fff"; }
+    else if (d === sel) { bg = C.primary; bd = C.primary; num = "#fff"; }
+    else if (d === today) { bg = "rgba(108,79,232,.16)"; bd = "rgba(108,79,232,.55)"; num = C.primary; }
+    else if (!working) { num = C.faint; }
+    else if (full.includes(d)) { bg = "rgba(220,38,38,.08)"; bd = "rgba(220,38,38,.22)"; num = C.t2; dot = C.urgent; }
+    else { bg = "rgba(22,163,74,.09)"; bd = "rgba(22,163,74,.22)"; num = C.t1; dot = C.success; }
+    cells += `<div style="width:${cellW}px;height:${cellH}px;border-radius:9px;background:${bg};border:1px solid ${bd};display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <span style="font-size:${cellW * 0.3}px;font-weight:800;color:${num};line-height:1.15">${d}</span>${dot ? `<span style="margin-top:3px;width:5px;height:5px;border-radius:50%;background:${dot}"></span>` : ""}</div>`;
+  }
+  const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  const busy = [[630, 690], [900, 930], [1020, 1080]]; // booked: 10:30–11:30, 15:00–15:30, 17:00–18:00
+  const slots = [];
+  for (let m = 600; m + 30 <= 1140; m += 15) {
+    if (m + 30 > 780 && m < 840) continue; // lunch 13:00–14:00
+    slots.push(m);
+  }
+  const taken = (m) => busy.some(([a, b]) => m < b && m + 30 > a);
+  const slotHtml = slots.map(m => {
+    const s = m === 930, t = !s && taken(m);
+    return `<div class="row" style="padding:11px 14px;border-radius:12px;background:${s ? C.primary : t ? "transparent" : C.surfaceHi};border:1px solid ${s ? C.primary : t ? C.ov : C.outline}">
+      ${t ? ic("remove", 12, C.faint) + "<span style='width:4px'></span>" : ""}${s ? ic("check", 12, "#fff") + "<span style='width:4px'></span>" : ""}
+      <span style="font-size:13px;font-weight:${s ? 700 : 600};color:${s ? "#fff" : t ? C.faint : C.t2}">${fmt(m)}</span></div>`;
+  }).join("");
+  const legend = (col, lb) => `<span class="row"><span class="dot" style="width:7px;height:7px;background:${col}"></span><span style="margin-left:5px;font-size:11px;font-weight:600;color:${C.muted}">${lb}</span></span>`;
+  const back = IOS ? "arrow_back_ios_new" : "arrow_back";
+  return statusBar(false) + `
+  <div class="appbar" style="top:${STATUS_TOP}px;padding-left:4px"><div style="width:52px;display:flex;justify-content:center">${ic(back, IOS ? 20 : 24, C.t1)}</div>
+    <span style="margin-left:4px;font-weight:800;font-size:18px">Tarix və vaxt seç</span></div>
+  <div class="body" style="top:${top}px;bottom:${72 + SAFE_BOTTOM}px">
+    <div class="row" style="position:relative;z-index:2;padding:11px 16px;background:#fff;border-bottom:1px solid var(--outlineVariant)">${ic("storefront", 16, C.muted, 0)}
+      <span style="margin-left:8px;font-size:12px;color:${C.muted};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Xəzər Barber Studio  ·  Elvin Məmmədov  ·  Saç kəsimi</span></div>
+    <!-- scrolled down a little, as a customer does to reach the time slots -->
+    <div style="padding:20px 16px 0;margin-top:-262px">
+      <div class="card" style="border-radius:22px;padding:16px">
+        <div class="row"><span style="font-weight:800;font-size:16px;letter-spacing:-0.3px">Dekabr 2026</span><span style="flex:1"></span>
+          <span style="width:32px;height:32px;border-radius:9px;border:1px solid var(--surfaceHi);display:flex;align-items:center;justify-content:center">${ic("chevron_left", 17, C.faint)}</span>
+          <span style="width:6px"></span>
+          <span style="width:32px;height:32px;border-radius:9px;background:var(--surfaceHi);border:1px solid var(--outline);display:flex;align-items:center;justify-content:center">${ic("chevron_right", 17, C.t2)}</span></div>
+        <div class="row" style="margin-top:14px">${wd.map(w => `<span style="flex:1;text-align:center;font-size:11px;font-weight:700;color:${C.muted};letter-spacing:.3px">${w}</span>`).join("")}</div>
+        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${cells}</div>
+      </div>
+      <div class="row" style="margin-top:12px;padding:0 4px;gap:14px">${legend(C.success, "Mövcud")}${legend(C.urgent, "Tam dolu")}${legend(C.faint, "İstirahət günü")}</div>
+      <div class="card" style="margin-top:24px;border-radius:22px;padding:16px">
+        <div class="row"><span style="font-weight:800;font-size:15px">Vaxt seçin</span>
+          <span style="margin-left:10px;padding:4px 10px;border-radius:999px;background:rgba(108,79,232,.14);border:1px solid rgba(108,79,232,.3);color:${C.primary};font-weight:700;font-size:11px">C.a, 17 Dekabr</span></div>
+        <div class="row" style="margin-top:12px">${ic("free_breakfast", 14, C.muted, 0)}<span style="margin-left:6px;font-size:12px;color:${C.muted}">Fasilə 13:00 – 14:00</span></div>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">${slotHtml}</div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:8px 16px ${12 + SAFE_BOTTOM}px;background:var(--bg)">
+    <div class="btn" style="font-weight:700">Növbəti  —  C.a, 17 Dekabr, saat 15:30</div></div>` + homeBar();
+}
+
+/* ── 5. Specialist dashboard (BarberDashboardScreen) ──── */
+function screenBarber() {
+  const top = STATUS_TOP + 56, bottom = 80 + SAFE_BOTTOM;
+  const stat = (label, value, icn, col, wide) => `
+    <div class="card" style="flex:1;border-radius:22px;overflow:hidden">
+      <div style="height:3px;background:linear-gradient(90deg,${col}00,${col},${col}00)"></div>
+      <div class="row" style="padding:14px">
+        <div style="width:44px;height:44px;border-radius:14px;background:${col}21;display:flex;align-items:center;justify-content:center">${ic(icn, 22, col, 0)}</div>
+        <div style="margin-left:12px;min-width:0"><div style="font-size:11px;line-height:1.35;font-weight:600;color:${C.muted};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${label}</div>
+          <div style="margin-top:4px;font-weight:800;font-size:${wide ? 22 : 20}px">${value}</div></div></div></div>`;
+  const counts = { 1: 4, 2: 6, 3: 5, 4: 7, 5: 3, 8: 5, 9: 6, 10: 4, 11: 7, 12: 2, 15: 5, 16: 6, 17: 4, 18: 7, 19: 3, 22: 2, 23: 1, 24: 7, 26: 1, 29: 1, 30: 2 };
+  const kind = (n) => n === 0 ? "none" : n >= 7 ? "full" : n >= 4 ? "busy" : "free";
+  const cellW = (393 - 32 - 32 - 36) / 7, cellH = cellW * 1.15;
+  let cells = "";
+  for (let i = 0; i < 1 + 31; i++) {
+    if (i < 1) { cells += `<div style="width:${cellW}px;height:${cellH}px"></div>`; continue; }
+    const d = i;
+    const k = kind(counts[d] || 0), selD = d === 16;
+    let bg = "#fff", bd = C.ov, num = C.t2, dot = "";
+    if (selD) { bg = C.primary; bd = C.primary; num = "#fff"; }
+    else if (k === "full") { bg = "rgba(220,38,38,.08)"; bd = "rgba(220,38,38,.22)"; num = "rgba(15,23,42,.7)"; dot = C.urgent; }
+    else if (k === "busy") { bg = "rgba(217,119,6,.08)"; bd = "rgba(217,119,6,.22)"; num = C.t1; dot = C.pending; }
+    else if (k === "free") { bg = "rgba(22,163,74,.08)"; bd = "rgba(22,163,74,.22)"; num = C.t1; dot = C.success; }
+    cells += `<div style="width:${cellW}px;height:${cellH}px;border-radius:10px;background:${bg};border:1px solid ${bd};display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <span style="font-size:${cellW * 0.28}px;font-weight:800;color:${num};line-height:1.15">${d}</span>${dot ? `<span style="margin-top:3px;width:5px;height:5px;border-radius:50%;background:${dot}"></span>` : ""}</div>`;
+  }
+  const legend = (col, lb) => `<span class="row"><span class="dot" style="width:8px;height:8px;background:${col}"></span><span style="margin-left:6px;font-size:12px;font-weight:600;color:${C.muted}">${lb}</span></span>`;
+  const bell = `<div style="position:relative;width:48px;height:48px;display:flex;align-items:center;justify-content:center">${ic("notifications", 24, C.t1, 0)}
+    <span style="position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;background:${C.error};color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center">2</span></div>`;
+  const navItems = [["grid_view", "Əsas"], ["calendar_month", "Rezervlər"], ["chat_bubble", "Mesajlar"], ["schedule", "İş saatları"], ["person", "Profil"]];
+  const nav = `<div class="m3nav" style="padding-bottom:${SAFE_BOTTOM}px"><div class="items">${navItems.map(([icn, lb], i) => {
+    const on = i === 0;
+    return `<div class="it"><div class="ic" style="background:${on ? "rgba(108,79,232,.18)" : "transparent"}">${ic(icn, 24, on ? C.primary : C.hint, on ? 1 : 0)}
+      ${i === 1 ? `<span style="position:absolute;top:0;left:36px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:${C.error};color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span>` : ""}</div>
+      <div class="lb" style="color:${on ? C.primary : C.hint};font-weight:${on ? 700 : 600}">${lb}</div></div>`;
+  }).join("")}</div></div>`;
+  return statusBar(false) + greetingBar("Elvin", bell) + `
+  <div class="body" style="top:${top}px;bottom:${bottom}px;padding:16px 16px 0">
+    <div class="row" style="gap:10px;align-items:stretch">${stat("Ümumi rezervasiyalar · Dekabr", "86", "check_circle", C.primary)}${stat("Tamamlanan · Dekabr", "58", "verified", C.secondary)}</div>
+    <div style="height:10px"></div>
+    <div class="row">${stat("Qazanc · Dekabr", "1230 ₼", "payments", C.tertiary, true)}</div>
+    <div class="card" style="margin-top:20px;border-radius:22px;padding:16px">
+      <div class="row"><div><div style="font-weight:800;font-size:18px">Dekabr</div><div style="font-size:13px;color:${C.muted}">2026</div></div><span style="flex:1"></span>
+        <span class="row" style="padding:6px 10px;border-radius:12px;background:rgba(108,79,232,.14);border:1px solid rgba(108,79,232,.3)">${ic("calendar_month", 14, C.primary)}<span style="margin-left:5px;color:${C.primary};font-weight:700;font-size:12px">Təqvim</span></span></div>
+      <div class="row" style="margin-top:14px;gap:14px">${legend(C.success, "Boş")}${legend(C.pending, "Dolu")}${legend(C.urgent, "Tam dolu")}</div>
+      <div class="row" style="margin-top:14px">${["B.e", "Ç.a", "Çər", "C.a", "Cüm", "Şnb", "Baz"].map(w => `<span style="flex:1;text-align:center;font-size:11px;font-weight:700;color:${C.muted}">${w}</span>`).join("")}</div>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">${cells}</div>
+    </div>
+  </div>` + nav + homeBar();
+}
+
+/* ── Composition ──────────────────────────────────────── */
+const CAPS = {
+  1: ["Salonu tap,<br>növbəni al", "Yaxınlıqdakı salonlar və ən yaxşı ustalar bir yerdə", screenHome],
+  2: ["Xəritədə ustaları<br>və salonları gör", "Yaxınlığında kim var, bir baxışda", screenExplore],
+  3: ["Ustanı rəylərə<br>görə seç", "Real müştəri rəyləri və reytinqlər", screenShop],
+  4: ["Boş vaxtı gör,<br>bir toxunuşla yazıl", "Zəng etmədən, gözləmədən", screenDate],
+  5: ["Ustalar üçün:<br>təqvim cibində", "Rezervasiyalar və qazanc bir baxışda", screenBarber],
+};
+
+function phone(fn) { return `<div class="phone"><div class="screen">${fn()}</div></div>`; }
+
+function buildShot() {
+  const [h1, sub, fn] = CAPS[SHOT];
+  const W = IOS ? 440 : 360, H = IOS ? 956 : 640;
+  const capTop = IOS ? 62 : 30, h1Size = IOS ? 38 : 25, pSize = IOS ? 17 : 12.5;
+  document.body.style.width = W + "px"; document.body.style.height = H + "px";
+  root.innerHTML = `<div class="canvas" style="width:${W}px;height:${H}px">
+    <div class="cap" style="top:${capTop}px"><h1 style="font-size:${h1Size}px">${h1}</h1><p style="font-size:${pSize}px;margin-top:${IOS ? 12 : 7}px">${sub}</p></div>
+    <div class="phone-wrap">${phone(fn)}</div></div>`;
+  const cap = root.querySelector(".cap"), wrap = root.querySelector(".phone-wrap");
+  const capBottom = cap.offsetTop + cap.offsetHeight;
+  const gap = IOS ? 34 : 18, bottomPad = IOS ? 30 : 18;   // whole phone visible
+  const scale = (H - capBottom - gap - bottomPad) / 876;
+  wrap.style.top = (capBottom + gap) + "px";
+  wrap.style.transform = `translateX(-50%) scale(${scale})`;
+}
+
+function buildFeature() {
+  document.body.style.width = "1024px"; document.body.style.height = "500px";
+  root.innerHTML = `<div class="canvas" style="width:1024px;height:500px">
+    <div style="position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:520px">
+      <div style="font-size:30px;font-weight:900;letter-spacing:-0.5px;opacity:.95">E-Bron</div>
+      <div style="margin-top:18px;font-size:54px;font-weight:900;line-height:1.04;letter-spacing:-1.2px">Usta və salona<br>onlayn növbə</div>
+      <div style="margin-top:18px;font-size:21px;font-weight:600;color:rgba(255,255,255,.8)">Xəritədə tap, boş vaxtı gör, bir toxunuşla yazıl.</div>
+    </div>
+    <div class="phone-wrap" style="left:auto;right:96px;top:44px;transform:scale(0.66);transform-origin:top right">${phone(screenHome)}</div>
+    <div class="phone-wrap" style="left:auto;right:300px;top:120px;transform:scale(0.58);transform-origin:top right;opacity:.0"></div>
+  </div>`;
+}
+
+const root = document.getElementById("root");
+document.fonts.ready.then(() => {});
+if (SHOT === "feature") buildFeature(); else buildShot();
+</script>
+</body>
+</html>
