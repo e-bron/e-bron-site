@@ -1,0 +1,29 @@
+# e-bron.az — fully separate from the fitradar stack on the same server.
+# Own network, no published ports, no shared nginx. Traffic arrives through a
+# Cloudflare Tunnel: cloudflared dials out to Cloudflare and forwards
+# e-bron.az to ebron:3000. TUNNEL_TOKEN lives in /var/www/ebron/.env on the
+# server (never in the repo or the image).
+services:
+  ebron:
+    build: .
+    image: ebron-web
+    container_name: ebron
+    restart: always
+    networks:
+      - ebron
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: ebron-tunnel
+    restart: always
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on:
+      - ebron
+    networks:
+      - ebron
+
+networks:
+  ebron:
+    name: ebron-network
