@@ -17,7 +17,7 @@ export function PhoneMock() {
 
   return (
     <div className="relative mx-auto w-[290px] sm:w-[310px]">
-      <div className="relative rounded-[2.75rem] border border-ink-700 bg-ink-900 p-2.5 shadow-[0_40px_80px_-30px_rgb(11_16_32/0.55)] dark:border-ink-600 dark:shadow-[0_40px_120px_-40px_rgb(212_139_77/0.35)]">
+      <div className="relative rounded-[2.75rem] border border-ink-700 bg-ink-900 p-2.5 shadow-[0_40px_80px_-30px_rgb(11_16_32/0.55)] dark:border-ink-600 dark:shadow-[0_40px_120px_-40px_rgb(157_139_245/0.35)]">
         <div className="absolute top-4 left-1/2 z-20 h-6 w-24 -translate-x-1/2 rounded-full bg-ink-950" />
         <div className="relative h-[600px] overflow-hidden rounded-[2.2rem] bg-surface">
           <div className="flex items-center justify-between px-6 pt-4 pb-2 text-[11px] font-semibold text-fg">
@@ -71,7 +71,7 @@ function StepDiscover() {
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2 rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-[12px] text-muted">
         <Search className="size-3.5" />
-        Bərbər, manikür, rayon…
+        Saç kəsimi, manikür, rayon…
       </div>
       <div className="flex gap-1.5 text-[11px]">
         {["Hamısı", "Bərbər", "Gözəllik"].map((c, i) => (
@@ -107,7 +107,7 @@ function StepDiscover() {
           </div>
           <div className="text-right">
             <p className="flex items-center justify-end gap-0.5 text-[11px] font-semibold text-fg">
-              <Star className="size-3 fill-brand-400 text-brand-400" />
+              <Star className="size-3 fill-amber-400 text-amber-400" />
               {s.rating}
             </p>
             <p className="text-[10px] text-muted">{s.slot}-da boş</p>
@@ -181,7 +181,7 @@ function StepTime() {
         <div>
           <p className="text-[13px] font-semibold text-fg">Gentleman&apos;s Barber</p>
           <p className="flex items-center gap-1 text-[11px] text-muted">
-            <Star className="size-3 fill-brand-400 text-brand-400" /> 4.9 · 312 rəy
+            <Star className="size-3 fill-amber-400 text-amber-400" /> 4.9 · 312 rəy
           </p>
         </div>
       </div>
@@ -228,7 +228,7 @@ function StepTime() {
                   "rounded-lg py-2 text-center text-[11.5px] font-medium",
                   taken && "bg-surface-2 text-muted/50 line-through",
                   !taken && !selected && "border border-line text-fg",
-                  selected && "bg-brand-500 text-white shadow-[0_6px_16px_-6px_rgb(200_112_47/0.8)]",
+                  selected && "bg-brand-500 text-white shadow-[0_6px_16px_-6px_rgb(128_104_240/0.8)]",
                 )}
               >
                 {t}
