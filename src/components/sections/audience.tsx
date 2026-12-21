@@ -17,7 +17,7 @@ export function Audience() {
       <SectionHeading
         eyebrow="Kimlər üçündür"
         title="Fərdi ustadan çoxfilial şəbəkəyə qədər"
-        description="Tək işləyən bərbər də, bir neçə filialı olan gözəllik mərkəzi də E-Bron ilə eyni rahatlıqla işləyir."
+        description="Tək işləyən usta da, bir neçə filialı olan gözəllik mərkəzi də E-Bron ilə eyni rahatlıqla işləyir."
       />
       <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((it, i) => (
