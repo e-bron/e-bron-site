@@ -5,7 +5,7 @@ import { RegistrationForm } from "./registration-form";
 
 export const metadata: Metadata = {
   title: "Biznesini qoş",
-  description: "Bərbərxana və ya gözəllik salonunuzu E-Bron-a pulsuz qoşun və onlayn rezervasiya qəbul etməyə başlayın.",
+  description: "Salonunuzu E-Bron-a pulsuz qoşun və onlayn rezervasiya qəbul etməyə başlayın.",
 };
 
 const benefits = [
