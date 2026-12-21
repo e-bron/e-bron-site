@@ -18,18 +18,18 @@ const interTight = Inter_Tight({
 export const metadata: Metadata = {
   metadataBase: new URL("https://e-bron.az"),
   title: {
-    default: "E-Bron — Bərbər və gözəllik salonlarına onlayn rezervasiya",
+    default: "E-Bron — Kişi və qadın salonlarına onlayn rezervasiya",
     template: "%s · E-Bron",
   },
   description:
-    "E-Bron ilə yaxınlıqdakı bərbərxana və gözəllik salonlarını xəritədə tapın, boş vaxtları görün və saniyələr içində rezervasiya edin. Salonlar üçün onlayn təqvim, CRM və analitika.",
+    "E-Bron ilə yaxınlıqdakı salonları — bərbərxanadan gözəllik salonuna qədər — xəritədə tapın, boş vaxtları görün və saniyələr içində rezervasiya edin. Salonlar üçün onlayn təqvim, CRM və analitika.",
   keywords: ["bərbər", "gözəllik salonu", "rezervasiya", "onlayn növbə", "Bakı", "E-Bron", "e-bron.az"],
   openGraph: {
     type: "website",
     locale: "az_AZ",
     url: "https://e-bron.az",
     siteName: "E-Bron",
-    title: "E-Bron — Bərbər və gözəllik salonlarına onlayn rezervasiya",
+    title: "E-Bron — Kişi və qadın salonlarına onlayn rezervasiya",
     description: "Yaxınlıqdakı salonları xəritədə tapın və bir neçə toxunuşla növbə götürün.",
   },
 };
