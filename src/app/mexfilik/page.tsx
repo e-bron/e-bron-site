@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
             <b>Məkan:</b> yalnız icazə verdikdə — yaxınlıqdakı salonları göstərmək üçün (bax: bölmə 5).
           </li>
         </ul>
-        <h3>Bizneslər (bərbərxana və salonlar)</h3>
+        <h3>Bizneslər (salonlar)</h3>
         <ul>
           <li>Biznesin adı, növü, ünvanı və xəritədəki yeri, iş saatları, xidmətlər, qiymətlər və şəkillər.</li>
           <li>Əlaqə şəxsinin adı, telefon nömrəsi və e-poçtu; ustaların adları və iş qrafiki.</li>
