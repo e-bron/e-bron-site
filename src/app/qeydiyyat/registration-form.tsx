@@ -43,6 +43,7 @@ export function RegistrationForm() {
   const [data, setData] = useState<Registration>(initial);
   const [errors, setErrors] = useState<RegistrationErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [failure, setFailure] = useState<string | null>(null);
 
   function set<K extends keyof Registration>(key: K, value: Registration[K]) {
     setData((d) => ({ ...d, [key]: value }));
@@ -65,6 +66,7 @@ export function RegistrationForm() {
     setErrors(e);
     if (Object.keys(e).length > 0) return;
     setStatus("sending");
+    setFailure(null);
     try {
       const res = await fetch("/api/qeydiyyat", {
         method: "POST",
@@ -74,6 +76,7 @@ export function RegistrationForm() {
       const json = await res.json();
       if (!res.ok) {
         if (json.errors) setErrors(json.errors);
+        if (typeof json.message === "string") setFailure(json.message);
         setStatus("error");
         return;
       }
@@ -286,7 +289,7 @@ export function RegistrationForm() {
 
         {status === "error" && (
           <p role="alert" className="mt-6 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
-            Müraciət göndərilmədi. Məlumatları yoxlayıb yenidən cəhd edin.
+            {failure ?? "Müraciət göndərilmədi. Məlumatları yoxlayıb yenidən cəhd edin."}
           </p>
         )}
       </div>
