@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Registration form
+
+`/qeydiyyat` posts to `/api/qeydiyyat`, which saves the request to the admin panel's Growth list by calling the `submit_business_lead` database function. The server needs two environment variables (the public key, not the service-role key):
+
+```
+SUPABASE_URL=https://<project>.supabase.co
+SUPABASE_ANON_KEY=<anon key>
+```
+
+Without them the form answers with an error instead of pretending the request was sent.
+
 ## Getting Started
 
 First, run the development server:
