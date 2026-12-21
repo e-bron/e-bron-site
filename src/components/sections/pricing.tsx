@@ -1,22 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Check } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// Prices are per specialist (usta) per month. Usta = take bookings online;
+// Two versions, no prices on the site: what a salon pays is agreed after it
+// applies and the team gets in touch. Usta = take bookings online;
 // Usta Pro = tools that win back lost money (no-shows, empty slots, lapsed clients).
-type Feature = { title: string; hint?: string };
+// `soon` marks what the app does not do yet; it is shown with a "Tezliklə" tag.
+type Feature = { title: string; hint?: string; soon?: boolean };
 
 const plans: {
   name: string;
   desc: string;
-  monthly: number;
-  yearly: number;
   cta: string;
   featured?: boolean;
   features: Feature[];
@@ -24,83 +22,43 @@ const plans: {
   {
     name: "Usta",
     desc: "Onlayn rezervasiya qəbul etməyə başlamaq üçün",
-    monthly: 19,
-    yearly: 15,
-    cta: "Tətbiqi yüklə",
+    cta: "Müraciət et",
     features: [
       { title: "Limitsiz onlayn rezervasiya", hint: "Müştərilər boş saatlarına özləri yazılır" },
       { title: "Şəxsi təqvim və iş saatları" },
       { title: "Xəritədə və salon səhifəsində profil", hint: "İş şəkillərin, xidmətlərin və qiymətlərinlə" },
       { title: "Push bildiriş ilə xatırlatma" },
-      { title: "Müştəri siyahısı" },
+      { title: "Müştəri siyahısı", soon: true },
     ],
   },
   {
     name: "Usta Pro",
     desc: "Boş qalan saatları və gəlməyən müştəriləri azaltmaq üçün",
-    monthly: 29,
-    yearly: 23,
-    cta: "Tətbiqi yüklə",
+    cta: "Müraciət et",
     featured: true,
     features: [
-      { title: "Usta tarifindəki hər şey" },
-      { title: "Depozit ilə rezervasiya", hint: "Müştəri gəlməsə, depozit sənə qalır" },
-      { title: "Gözləmə siyahısı", hint: "Ləğv olunan saat avtomatik növbəti müştəriyə təklif olunur" },
+      { title: "Usta versiyasındakı hər şey" },
+      { title: "Depozit ilə rezervasiya", hint: "Müştəri gəlməsə, depozit sənə qalır", soon: true },
+      { title: "Gözləmə siyahısı", hint: "Dolu günə yazılan müştəriyə yer açılanda xəbər verilir" },
       { title: "Müştərini geri qaytarma", hint: "Vaxtı çatan müştəriyə “yenidən yazıl” xatırlatması gedir" },
-      { title: "SMS və WhatsApp xatırlatma", hint: "Tətbiqi olmayan müştərilər də unutmur" },
-      { title: "Axtarışda və xəritədə önə çıxma" },
+      { title: "SMS və WhatsApp xatırlatma", hint: "Tətbiqi olmayan müştərilər də unutmur", soon: true },
+      { title: "Axtarışda və xəritədə önə çıxma", soon: true },
     ],
   },
 ];
 
 export function Pricing() {
-  const [yearly, setYearly] = useState(false);
-
   return (
     <section id="qiymetler" className="border-y border-line bg-surface">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <SectionHeading
-          eyebrow="Tariflər"
-          title="Sadə və şəffaf qiymətlər"
-          description="Ustalar üçün sadə aylıq abunə. Müştərilər üçün E-Bron həmişə pulsuzdur."
+          eyebrow="Versiyalar"
+          title="İşinə uyğun versiyanı seç"
+          description="Müştərilər üçün E-Bron həmişə pulsuzdur. Salonlar üçün şərtləri müraciətdən sonra komandamız sizinlə birlikdə müəyyən edir."
         />
-
-        <Reveal className="mt-10 flex justify-center">
-          <div className="inline-flex items-center rounded-full border border-line bg-bg p-1" role="radiogroup" aria-label="Ödəniş dövrü">
-            {[
-              { v: false, label: "Aylıq" },
-              { v: true, label: "İllik" },
-            ].map((o) => (
-              <button
-                key={o.label}
-                type="button"
-                role="radio"
-                aria-checked={yearly === o.v}
-                onClick={() => setYearly(o.v)}
-                className={cn(
-                  "relative rounded-full px-5 py-2 text-sm font-medium transition-colors",
-                  yearly === o.v ? "text-white dark:text-ink-950" : "text-muted hover:text-fg",
-                )}
-              >
-                {yearly === o.v && (
-                  <motion.span
-                    layoutId="billing-pill"
-                    className="absolute inset-0 -z-0 rounded-full bg-ink-900 dark:bg-brand-400"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                )}
-                <span className="relative">
-                  {o.label}
-                  {o.v && <span className="ml-1.5 text-xs opacity-80">−20%</span>}
-                </span>
-              </button>
-            ))}
-          </div>
-        </Reveal>
 
         <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
           {plans.map((p, i) => {
-            const price = yearly ? p.yearly : p.monthly;
             return (
               <Reveal key={p.name} delay={i * 0.06} className="h-full">
                 <div
@@ -119,29 +77,8 @@ export function Pricing() {
                   <h3 className="font-display text-xl font-semibold">{p.name}</h3>
                   <p className={cn("mt-1 text-sm", p.featured ? "text-white/60 dark:text-muted" : "text-muted")}>{p.desc}</p>
 
-                  <div className="mt-8 flex items-end gap-1.5">
-                    <AnimatePresence mode="popLayout" initial={false}>
-                      <motion.span
-                        key={price}
-                        initial={{ y: 12, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: -12, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="font-display text-5xl font-semibold tracking-tight"
-                      >
-                        {price}
-                      </motion.span>
-                    </AnimatePresence>
-                    <span className={cn("pb-1.5 text-sm", p.featured ? "text-white/60 dark:text-muted" : "text-muted")}>
-                      ₼ / ay · 1 usta
-                    </span>
-                  </div>
-                  <p className={cn("mt-1 h-5 text-xs", p.featured ? "text-white/50 dark:text-muted" : "text-muted")}>
-                    {yearly ? `İllik ödənişlə: ${price * 12} ₼` : "Aylıq ödəniş"}
-                  </p>
-
                   <ButtonLink
-                    href="/#tetbiq"
+                    href="/qeydiyyat"
                     variant={p.featured ? "accent" : "secondary"}
                     className="mt-8 w-full"
                   >
@@ -156,7 +93,21 @@ export function Pricing() {
                           strokeWidth={2.5}
                         />
                         <span>
-                          <span className={cn("block", p.featured ? "text-white/90 dark:text-fg" : "text-fg")}>{f.title}</span>
+                          <span className={cn("block", p.featured ? "text-white/90 dark:text-fg" : "text-fg")}>
+                            {f.title}
+                            {f.soon && (
+                              <span
+                                className={cn(
+                                  "ml-2 inline-block rounded-full px-2 py-0.5 align-middle text-[10px] font-semibold tracking-wide uppercase",
+                                  p.featured
+                                    ? "bg-white/10 text-brand-300 dark:bg-brand-500/15"
+                                    : "bg-brand-500/10 text-brand-700 dark:text-brand-300",
+                                )}
+                              >
+                                Tezliklə
+                              </span>
+                            )}
+                          </span>
                           {f.hint && (
                             <span className={cn("mt-0.5 block text-xs leading-snug", p.featured ? "text-white/55 dark:text-muted" : "text-muted")}>
                               {f.hint}
@@ -171,7 +122,10 @@ export function Pricing() {
             );
           })}
         </div>
-        <p className="mt-8 text-center text-sm text-muted">Qiymətlər bir usta üçündür, ƏDV daxildir. Abunəni istənilən vaxt dəyişə və ya ləğv edə bilərsən.</p>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
+          Qiymət və şərtlər barədə müraciətinizdən sonra sizinlə əlaqə saxlayırıq. “Tezliklə” işarəli imkanlar
+          üzərində iş gedir və növbəti versiyalarda əlavə olunacaq.
+        </p>
       </div>
     </section>
   );
