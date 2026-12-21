@@ -23,7 +23,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const features = [
   {
     title: "Ağıllı xatırlatmalar",
-    text: "Növbədən 24 saat və 1 saat əvvəl SMS, WhatsApp və push bildiriş gəlir. Unudulmuş növbələrə son.",
+    text: "Növbədən bir gün və təxminən bir saat əvvəl push bildiriş gəlir. SMS və WhatsApp xatırlatmaları tezliklə əlavə olunacaq.",
     Visual: RemindersVisual,
   },
   {
@@ -33,7 +33,7 @@ const features = [
   },
   {
     title: "Şəffaf qiymətlər",
-    text: "Hər xidmətin qiyməti və müddəti əvvəlcədən görünür. Kartla onlayn ödə və ya salonda nağd hesablaş.",
+    text: "Hər xidmətin qiyməti və müddəti əvvəlcədən görünür. Ödəniş salonda aparılır; onlayn ödəniş tezliklə.",
     Visual: PricesVisual,
   },
   {
@@ -206,9 +206,9 @@ const item = (i: number, base = 0.15) => ({
 
 function RemindersVisual() {
   const notes = [
-    { app: "WhatsApp", when: "24 saat əvvəl", msg: "Sabah 15:30-da Gentleman's Barber-də növbəniz var.", icon: MessageCircle, tone: "bg-emerald-500" },
-    { app: "SMS", when: "1 saat əvvəl", msg: "Lumière Beauty: manikür növbənizə 1 saat qaldı.", icon: MessageSquareText, tone: "bg-sky-500" },
-    { app: "E-Bron", when: "indi", msg: "Ustanız Nigar sizi gözləyir. Xoş gəlmisiniz!", icon: Bell, tone: "bg-brand-500" },
+    { app: "WhatsApp", when: "24 saat əvvəl", msg: "Sabah 15:30-da Gentleman's Barber-də növbəniz var.", icon: MessageCircle, tone: "bg-emerald-500", soon: true },
+    { app: "SMS", when: "1 saat əvvəl", msg: "Lumière Beauty: manikür növbənizə 1 saat qaldı.", icon: MessageSquareText, tone: "bg-sky-500", soon: true },
+    { app: "E-Bron", when: "indi", msg: "Ustanız Nigar sizi gözləyir. Xoş gəlmisiniz!", icon: Bell, tone: "bg-brand-500", soon: false },
   ];
   return (
     <div>
@@ -228,7 +228,14 @@ function RemindersVisual() {
             </span>
             <span className="min-w-0 flex-1">
               <span className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-fg">{n.app}</span>
+                <span className="font-semibold text-fg">
+                  {n.app}
+                  {n.soon && (
+                    <span className="ml-1.5 rounded-full bg-brand-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-brand-700 dark:text-brand-300">
+                      tezliklə
+                    </span>
+                  )}
+                </span>
                 <span className="text-muted">{n.when}</span>
               </span>
               <span className="mt-0.5 block text-sm leading-snug text-muted">{n.msg}</span>
@@ -255,7 +262,7 @@ function ReviewsVisual() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.25 + i * 0.08, type: "spring", stiffness: 500, damping: 18 }}
               >
-                <Star className="size-4 fill-brand-400 text-brand-400" />
+                <Star className="size-4 fill-amber-400 text-amber-400" />
               </motion.span>
             ))}
           </div>
