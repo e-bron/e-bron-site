@@ -20,7 +20,7 @@ export function LegalPage({
   intro: React.ReactNode;
   sections: LegalSection[];
   tocLabel: string;
-  alternate: { href: string; label: string };
+  alternate: { href: string; label: string; hrefLang?: "az" | "en" };
 }) {
   return (
     <article lang={lang} className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
@@ -29,7 +29,7 @@ export function LegalPage({
           <span className="text-sm font-semibold text-brand-700 dark:text-brand-300">{eyebrow}</span>
           <Link
             href={alternate.href}
-            hrefLang={lang === "az" ? "en" : "az"}
+            hrefLang={alternate.hrefLang ?? (lang === "az" ? "en" : "az")}
             className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-fg"
           >
             {alternate.label}

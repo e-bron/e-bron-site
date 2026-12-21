@@ -102,7 +102,7 @@ function SalonPopup({ salon }: { salon: Salon }) {
       </p>
       <div className="flex items-center gap-3 text-xs text-fg">
         <span className="inline-flex items-center gap-1 font-semibold">
-          <Star className="size-3.5 fill-brand-400 text-brand-400" />
+          <Star className="size-3.5 fill-amber-400 text-amber-400" />
           {salon.rating.toFixed(1)}
           <span className="font-normal text-muted">({salon.reviews})</span>
         </span>

@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "Rezervasiyanı necə ləğv edə və ya dəyişə bilərəm?",
-    a: "Profilinizdəki “Növbələrim” bölməsindən bir toxunuşla vaxtı dəyişə və ya ləğv edə bilərsiniz. Hər salonun öz ləğvetmə qaydası rezervasiya zamanı göstərilir.",
+    a: "Profilinizdəki “Növbələrim” bölməsindən bir toxunuşla vaxtı dəyişə və ya ləğv edə bilərsiniz. Təsdiqlənmiş rezervasiyanı görüş vaxtına bir neçə saat qalana qədər ləğv etmək olar.",
   },
   {
     q: "Salonumu platformaya necə qoşa bilərəm?",
@@ -25,11 +25,11 @@ const faqs = [
   },
   {
     q: "Xatırlatmalar hansı kanallarla göndərilir?",
-    a: "SMS, WhatsApp və mobil tətbiqdə push bildiriş vasitəsilə. Salon xatırlatmaların vaxtını öz panelindən tənzimləyə bilər.",
+    a: "Hazırda mobil tətbiqdə push bildiriş vasitəsilə: görüşdən bir gün və təxminən bir saat əvvəl. SMS və WhatsApp xatırlatmaları üzərində iş gedir, növbəti versiyalarda əlavə olunacaq.",
   },
   {
     q: "Ödəniş necə aparılır?",
-    a: "Müştəri xidmət haqqını salonda nağd və ya kartla ödəyə bilər. Usta Pro tarifində ustalar onlayn depozit də tələb edə bilər.",
+    a: "Hazırda ödəniş salonda aparılır: nağd və ya salonun qəbul etdiyi üsulla. Onlayn ödəniş və depozit üzərində iş gedir, növbəti versiyalarda əlavə olunacaq.",
   },
 ];
 

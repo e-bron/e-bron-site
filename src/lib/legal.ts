@@ -6,5 +6,7 @@ export const legal = {
   address: "Bakı, Azərbaycan",
   updatedAz: "16 dekabr 2026",
   updatedEn: "16 December 2026",
+  // Terms of use (/sertler): the date of the app's own terms text.
+  termsUpdatedAz: "18 dekabr 2026",
   minAge: 16,
 };

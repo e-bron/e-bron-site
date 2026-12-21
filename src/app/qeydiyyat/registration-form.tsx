@@ -277,7 +277,15 @@ export function RegistrationForm() {
                       >
                         Məxfilik siyasətinə
                       </Link>{" "}
-                      uyğun emal olunmasına razıyam.
+                      uyğun emal olunmasına razıyam və{" "}
+                      <Link
+                        href="/sertler"
+                        target="_blank"
+                        className="font-medium text-fg underline decoration-line-strong underline-offset-4 hover:decoration-brand-500"
+                      >
+                        İstifadə şərtləri
+                      </Link>{" "}
+                      ilə tanış oldum.
                     </span>
                   </label>
                   {errors.consent && <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{errors.consent}</p>}

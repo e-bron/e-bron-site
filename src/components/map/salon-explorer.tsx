@@ -173,7 +173,7 @@ export function SalonExplorer({
                     <span className="flex items-start justify-between gap-2">
                       <span className="truncate text-sm font-semibold text-fg">{s.name}</span>
                       <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-fg">
-                        <Star className="size-3.5 fill-brand-400 text-brand-400" />
+                        <Star className="size-3.5 fill-amber-400 text-amber-400" />
                         {s.rating.toFixed(1)}
                       </span>
                     </span>

@@ -131,7 +131,7 @@ export function HeroFinder({
                       <span className="flex items-center gap-1.5 text-xs text-muted">
                         {s.district}
                         <span aria-hidden="true">·</span>
-                        <Star className="size-3 fill-brand-400 text-brand-400" />
+                        <Star className="size-3 fill-amber-400 text-amber-400" />
                         {s.rating.toFixed(1)}
                         <span aria-hidden="true" className="hidden sm:inline">
                           ·

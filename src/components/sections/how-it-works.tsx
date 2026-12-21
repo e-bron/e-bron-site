@@ -6,7 +6,7 @@ const steps = [
   {
     icon: MapPinned,
     title: "Xəritədə tap",
-    text: "Yerləşdiyin əraziyə ən yaxın bərbərxana və gözəllik salonlarını xəritədə gör. Reytinq, qiymət və xidmətlərə görə filtrlə.",
+    text: "Yerləşdiyin əraziyə ən yaxın salonları xəritədə gör. Reytinqə, məsafəyə və açıq olmasına görə seç.",
   },
   {
     icon: CalendarClock,
@@ -16,7 +16,7 @@ const steps = [
   {
     icon: ThumbsUp,
     title: "Gəl və rahatla",
-    text: "Rezervasiya dərhal təsdiqlənir. Xatırlatma alırsan, plan dəyişsə bir toxunuşla vaxtı dəyişir və ya ləğv edirsən.",
+    text: "Usta rezervasiyanı təsdiqləyir və sənə bildiriş gəlir. Xatırlatma alırsan, plan dəyişsə bir toxunuşla vaxtı dəyişir və ya ləğv edirsən.",
   },
 ];
 

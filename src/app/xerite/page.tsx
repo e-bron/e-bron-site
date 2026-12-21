@@ -4,7 +4,7 @@ import { MapPageClient } from "./map-page-client";
 
 export const metadata: Metadata = {
   title: "Xəritə — yaxınlıqdakı salonlar",
-  description: "Bakıda bərbərxana və gözəllik salonlarını xəritədə tapın, reytinq və boş vaxtlarına baxın.",
+  description: "Bakıda kişi və qadın salonlarını xəritədə tapın, reytinq və boş vaxtlarına baxın.",
 };
 
 export default function MapPage() {

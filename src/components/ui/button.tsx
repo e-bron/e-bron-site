@@ -5,7 +5,7 @@ const variants = {
   primary:
     "bg-ink-900 text-white shadow-[0_1px_0_0_rgb(255_255_255/0.12)_inset,0_8px_20px_-8px_rgb(11_16_32/0.5)] hover:bg-ink-800 dark:bg-brand-400 dark:text-ink-950 dark:hover:bg-brand-300",
   accent:
-    "bg-brand-600 text-white shadow-[0_8px_24px_-10px_rgb(176_90_36/0.7)] hover:bg-brand-700 dark:bg-brand-400 dark:text-ink-950 dark:hover:bg-brand-300",
+    "bg-brand-600 text-white shadow-[0_8px_24px_-10px_rgb(108_79_232/0.7)] hover:bg-brand-700 dark:bg-brand-400 dark:text-ink-950 dark:hover:bg-brand-300",
   secondary:
     "border border-line-strong bg-surface text-fg hover:border-ink-300 hover:bg-surface-2 dark:hover:border-ink-500",
   ghost: "text-fg hover:bg-surface-2",

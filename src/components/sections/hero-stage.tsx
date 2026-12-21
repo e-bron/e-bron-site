@@ -23,7 +23,7 @@ export function HeroStage({ phone }: { phone: React.ReactNode }) {
               Sevdiyin ustaya növbə, bir toxunuşla.
             </h1>
             <p className="mt-4 text-[1.05rem] leading-relaxed text-pretty text-muted">
-              Bakının bərbər və gözəllik salonları boş vaxtları ilə birlikdə xəritədə. Zəng etmədən yer tut.
+              Bakının kişi və qadın salonları boş vaxtları ilə birlikdə xəritədə. Zəng etmədən yer tut.
             </p>
             <div className="mt-6">
               <HeroFinder {...search} />

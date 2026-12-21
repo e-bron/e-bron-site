@@ -11,7 +11,7 @@ export function MapSection() {
         <SectionHeading
           align="left"
           eyebrow="Xəritə"
-          title="Yaxınlığındakı bərbər və gözəllik salonlarını kəşf et"
+          title="Yaxınlığındakı salonları kəşf et"
           description="Bütün salonlar bir xəritədə: reytinqi, qiymətləri və ən yaxın boş vaxtı ilə. Birini seç — qalanını biz həll edirik."
         />
         <Reveal>

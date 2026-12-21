@@ -18,7 +18,7 @@ const columns = [
     links: [
       { href: "/qeydiyyat", label: "Salonunu qeydiyyatdan keçir" },
       { href: "/#biznes", label: "İdarəetmə paneli" },
-      { href: "/#qiymetler", label: "Tariflər" },
+      { href: "/#qiymetler", label: "Versiyalar" },
       { href: "/#kimler-ucun", label: "Kimlər üçündür" },
     ],
   },
@@ -31,7 +31,7 @@ export function Footer() {
         <div className="flex flex-col gap-5">
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-muted">
-            Bərbərxana və gözəllik salonları üçün onlayn rezervasiya platforması. Müştəriləri ustalarla bir toxunuşla
+            Kişi və qadın salonları üçün onlayn rezervasiya platforması. Müştəriləri ustalarla bir toxunuşla
             birləşdiririk.
           </p>
           <ThemeSwitcher />
@@ -75,6 +75,9 @@ export function Footer() {
           <nav aria-label="Hüquqi" className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/mexfilik" className="transition-colors hover:text-fg">
               Məxfilik siyasəti
+            </Link>
+            <Link href="/sertler" className="transition-colors hover:text-fg">
+              İstifadə şərtləri
             </Link>
             <Link href="/mexfilik#hesabin-silinmesi" className="transition-colors hover:text-fg">
               Hesabın silinməsi

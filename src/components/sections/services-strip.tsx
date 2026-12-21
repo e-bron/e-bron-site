@@ -69,7 +69,7 @@ export function ServicesStrip() {
                   variants={card}
                   initial="rest"
                   whileHover="hover"
-                  className="group relative flex h-full flex-col gap-4 rounded-2xl border border-line bg-bg p-4 transition-[border-color,box-shadow] duration-300 hover:border-brand-300 hover:shadow-[0_18px_40px_-24px_rgb(176_90_36/0.55)] dark:bg-surface-2/50 dark:hover:border-brand-700"
+                  className="group relative flex h-full flex-col gap-4 rounded-2xl border border-line bg-bg p-4 transition-[border-color,box-shadow] duration-300 hover:border-brand-300 hover:shadow-[0_18px_40px_-24px_rgb(108_79_232/0.55)] dark:bg-surface-2/50 dark:hover:border-brand-700"
                 >
                   <motion.span
                     variants={icon}

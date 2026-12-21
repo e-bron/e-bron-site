@@ -2,9 +2,9 @@ import { CalendarDays, ChartColumn, Settings, Users, Bell, LayoutDashboard, Tren
 import { cn } from "@/lib/utils";
 
 const staff = [
-  { name: "Elvin", role: "Bərbər" },
+  { name: "Elvin", role: "Usta" },
   { name: "Nigar", role: "Stilist" },
-  { name: "Rəşad", role: "Bərbər" },
+  { name: "Rəşad", role: "Usta" },
 ];
 
 const hours = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00"];
@@ -33,12 +33,15 @@ const ROW = 52;
 
 export function DashboardMock() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_40px_80px_-40px_rgb(11_16_32/0.45)] dark:shadow-[0_40px_120px_-50px_rgb(212_139_77/0.25)]">
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_40px_80px_-40px_rgb(11_16_32/0.45)] dark:shadow-[0_40px_120px_-50px_rgb(157_139_245/0.25)]">
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <span className="size-2.5 rounded-full bg-rose-400" />
         <span className="size-2.5 rounded-full bg-amber-400" />
         <span className="size-2.5 rounded-full bg-emerald-400" />
         <span className="ml-3 rounded-md bg-surface-2 px-3 py-1 text-[11px] text-muted">biznes.e-bron.az</span>
+        <span className="ml-auto rounded-full bg-brand-500/10 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-brand-700 uppercase dark:text-brand-300">
+          Veb panel · tezliklə
+        </span>
       </div>
       <div className="grid grid-cols-[52px_1fr] sm:grid-cols-[180px_1fr]">
         <aside className="flex flex-col gap-1 border-r border-line p-2 sm:p-3">

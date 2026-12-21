@@ -13,7 +13,7 @@ export const navLinks = [
   { href: "/xerite", label: "Xəritə" },
   { href: "/#nece-isleyir", label: "Necə işləyir" },
   { href: "/#biznes", label: "Bizneslər üçün" },
-  { href: "/#qiymetler", label: "Qiymətlər" },
+  { href: "/#qiymetler", label: "Versiyalar" },
   { href: "/#faq", label: "Suallar" },
 ];
 
